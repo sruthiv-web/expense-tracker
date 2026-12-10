@@ -230,4 +230,24 @@ body {
     font-size: 14px;
   }
 }
+.clear-btn {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s ease;
+}
 
+.clear-btn:hover {
+  background-color: #b71c1c;
+  transform: translateY(-2px);
+}
+
+.clear-btn:active {
+  transform: scale(0.95);
+}

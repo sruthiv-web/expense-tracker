@@ -1,9 +1,17 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
-  const [transactions, setTransactions] = useState([]);
+  const [transactions, setTransactions] = useState(() => {
+    return JSON.parse(localStorage.getItem("transactions")) || [];
+  });
+  useEffect(() => {
+    localStorage.setItem(
+      "transactions",
+      JSON.stringify(transactions)
+    );
+  }, [transactions]);
+
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("income");
@@ -40,6 +48,10 @@ function App() {
     .reduce((total, item) => total + item.amount, 0);
 
   const balance = totalIncome - totalExpenses;
+  function clearAllTransactions() {
+    setTransactions([]);
+    localStorage.removeItem("transactions");
+  }
 
   return (
     <div className="app-container">
@@ -93,22 +105,29 @@ function App() {
       <div className="transaction-section">
         <h3>Transaction History</h3>
 
-        {transactions.length === 0 ? (
-          <p>No transactions yet</p>
-        ) : (
-          transactions.map((item) => (
-            <div className="transaction-item" key={item.id}>
-              <span>{item.description}</span>
-
-              <span className={item.type}>
-                {item.type === "income" ? "+" : "-"}₹
-                {item.amount}
-              </span>
-            </div>
-          ))
-        )}
       </div>
+
+      {transactions.length === 0 ? (
+        <p>No transactions yet</p>
+      ) : (
+        transactions.map((item) => (
+          <div className="transaction-item" key={item.id}>
+            <span>{item.description}</span>
+
+            <span className={item.type}>
+              {item.type === "income" ? "+" : "-"}₹
+              {item.amount}
+            </span>
+
+          </div>
+          
+        ))
+      )}
+       <button className="clear-btn" onClick={clearAllTransactions}>
+          Clear All
+        </button>
     </div>
+
   );
 }
 
