@@ -123,9 +123,11 @@ function App() {
           
         ))
       )}
+      {transactions.length > 0 && (
        <button className="clear-btn" onClick={clearAllTransactions}>
           Clear All
         </button>
+      )}
     </div>
 
   );
